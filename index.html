@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Platz – Bezierjeve krivulje</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <nav>
+    <div class="wrap">
+      <span class="brand">Platz</span>
+      <a href="#original">Original</a>
+      <a href="#bezier">bezierCurveTo</a>
+      <a href="#svg">SVG</a>
+      <a href="#gimp">Gimp</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+
+    <header>
+      <h1>Logo aplikacije <span>Platz</span></h1>
+      <p>Znak moje aplikacije Platz, narisan na dva načina: v elementu <code>&lt;canvas&gt;</code> s funkcijo
+        <code>bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)</code> in z značko <code>&lt;svg&gt;</code>. Točke sem dobil
+        z orodjem Poti v programu Gimp.
+      </p>
+
+      <div class="overview">
+        <a href="#original">
+          <img class="mini" src="platz-logo.svg" alt="">
+          <b>Original</b><small>slika platz-logo.svg</small>
+        </a>
+        <a href="#bezier">
+          <canvas class="mini" id="miniCanvas" width="300" height="300"></canvas>
+          <b>1. bezierCurveTo</b><small>canvas + JavaScript</small>
+        </a>
+        <a href="#svg">
+          <svg class="mini" viewBox="0 0 108 108">
+            <use href="#platzSvgGroup" />
+          </svg>
+          <b>2. &lt;svg&gt;</b><small>značka path, ukaz C</small>
+        </a>
+      </div>
+    </header>
+
+    <section class="korak" id="original">
+      <h2><span class="st">0</span>Originalni znak</h2>
+      <p>To je priložena slika originalnega znaka. Po njej sem risal oba posnetka.</p>
+      <div class="split">
+        <div>
+          <img class="slika" src="platz-logo.svg" alt="Originalni znak aplikacije Platz">
+        </div>
+        <div class="opis">
+          <h3>Iz česa je sestavljen znak</h3>
+          <ul>
+            <li>trije stebri stopnic za zmagovalce (2., 1. in 3. mesto) z zaobljenimi zgornjimi vogali</li>
+            <li>pika nad prvim mestom, ki predstavlja zmagovalca</li>
+            <li>barvi: zelena <code>#C6FF3D</code> na temnem ozadju <code>#0B0B0D</code></li>
+            <li>velikost platna: 108 × 108</li>
+          </ul>
+          <h3>Datoteka</h3>
+          <ul>
+            <li><code>platz-logo.svg</code>, ki je v isti mapi kot ta stran</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="korak" id="bezier">
+      <h2><span class="st">1</span>Znak s funkcijo bezierCurveTo</h2>
+      <p>Vsak rob znaka je ena kubična Bezierjeva krivulja. Ta ima začetno točko, dve kontrolni točki (cp1 in cp2)
+        in končno točko.</p>
+      <div class="split">
+        <div>
+          <canvas id="platz" class="slika" width="324" height="324"></canvas>
+          <div class="controls">
+            <button id="btnTocke">Prikaži točke</button>
+            <button id="btnRisi">Nariši po korakih</button>
+          </div>
+          <div class="legend">
+            <i style="background:var(--blue)"></i>sidrne točke
+            <i style="background:var(--pink)"></i>kontrolne točke
+          </div>
+        </div>
+        <div>
+          <pre id="bezierKoda"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="korak" id="svg">
+      <h2><span class="st">2</span>Znak z značko &lt;svg&gt;</h2>
+      <p>Iste točke sem uporabil v atributu <code>d</code> elementa <code>&lt;path&gt;</code>. Ukaz <code>M</code>
+        premakne pero, <code>C</code> nariše kubično Bezierjevo krivuljo (enako kot <code>bezierCurveTo</code>),
+        <code>Z</code> pa zapre obliko.
+      </p>
+      <div class="split">
+        <div>
+          <svg id="platzSvg" class="slika" width="324" height="324" viewBox="0 0 108 108"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect width="108" height="108" fill="#0B0B0D" />
+            <g id="platzSvgGroup" fill="#C6FF3D">
+              <path d="M30,74
+                C30,69.667 30,65.333 30,61
+                C30,59.343 31.343,58 33,58
+                C35.667,58 38.333,58 41,58
+                C42.657,58 44,59.343 44,61
+                C44,65.333 44,69.667 44,74
+                C39.333,74 34.667,74 30,74 Z" />
+              <path d="M47,74
+                C47,65.333 47,56.667 47,48
+                C47,46.343 48.343,45 50,45
+                C52.667,45 55.333,45 58,45
+                C59.657,45 61,46.343 61,48
+                C61,56.667 61,65.333 61,74
+                C56.333,74 51.667,74 47,74 Z" />
+              <path d="M64,74
+                C64,71.5 64,69 64,66.5
+                C64,64.843 65.343,63.5 67,63.5
+                C69.667,63.5 72.333,63.5 75,63.5
+                C76.657,63.5 78,64.843 78,66.5
+                C78,69 78,71.5 78,74
+                C73.333,74 68.667,74 64,74 Z" />
+              <path d="M49,34.5
+                C49,31.739 51.239,29.5 54,29.5
+                C56.761,29.5 59,31.739 59,34.5
+                C59,37.261 56.761,39.5 54,39.5
+                C51.239,39.5 49,37.261 49,34.5 Z" />
+            </g>
+          </svg>
+          <div class="controls">
+            <button id="btnObris">Nariši obris</button>
+          </div>
+        </div>
+        <div>
+          <pre id="svgKoda"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="korak" id="gimp">
+      <h2><span class="st">✎</span>Kako sem dobil točke v programu Gimp</h2>
+      <ol class="gimp">
+        <li><b>Odprl sem sliko.</b> Originalni znak sem naložil v Gimp (Datoteka → Odpri) na platno 108 × 108 px.</li>
+        <li><b>Izbral sem orodje Poti (B).</b> Orodje temelji na Bezierjevih krivuljah: s klikom postaviš sidrno
+          točko, z vlečenjem pa ročice (kontrolne točke).</li>
+        <li><b>Obkrožil sem znak.</b> Sidrne točke sem postavil na začetek in konec vsakega roba stopnic ter na štiri
+          strani pike. Z ročicami sem oblikoval zaobljene vogale in krog.</li>
+        <li><b>Izvozil sem pot.</b> V zavihku Poti: desni klik na pot → <i>Izvozi pot…</i> → datoteka SVG.</li>
+        <li><b>Prebral sem točke.</b> V izvoženi datoteki atribut <code>d</code> vsebuje ukaze
+          <code>C cp1x,cp1y cp2x,cp2y x,y</code>. Vsak ukaz sem prepisal v
+          <code>ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, x, y)</code>, v SVG pa sem ga uporabil neposredno.
+        </li>
+      </ol>
+    </section>
+
+  </div>
+
+  <footer>Patrik Beltram · Platz</footer>
+
+  <script id="bezierScript">
+    function narisiPlatz(ctx) {
+      ctx.fillStyle = "#0B0B0D";
+      ctx.fillRect(0, 0, 108, 108);
+      ctx.fillStyle = "#C6FF3D";
+
+      ctx.beginPath();
+      ctx.moveTo(30, 74);
+      ctx.bezierCurveTo(30, 69.667, 30, 65.333, 30, 61);
+      ctx.bezierCurveTo(30, 59.343, 31.343, 58, 33, 58);
+      ctx.bezierCurveTo(35.667, 58, 38.333, 58, 41, 58);
+      ctx.bezierCurveTo(42.657, 58, 44, 59.343, 44, 61);
+      ctx.bezierCurveTo(44, 65.333, 44, 69.667, 44, 74);
+      ctx.bezierCurveTo(39.333, 74, 34.667, 74, 30, 74);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(47, 74);
+      ctx.bezierCurveTo(47, 65.333, 47, 56.667, 47, 48);
+      ctx.bezierCurveTo(47, 46.343, 48.343, 45, 50, 45);
+      ctx.bezierCurveTo(52.667, 45, 55.333, 45, 58, 45);
+      ctx.bezierCurveTo(59.657, 45, 61, 46.343, 61, 48);
+      ctx.bezierCurveTo(61, 56.667, 61, 65.333, 61, 74);
+      ctx.bezierCurveTo(56.333, 74, 51.667, 74, 47, 74);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(64, 74);
+      ctx.bezierCurveTo(64, 71.5, 64, 69, 64, 66.5);
+      ctx.bezierCurveTo(64, 64.843, 65.343, 63.5, 67, 63.5);
+      ctx.bezierCurveTo(69.667, 63.5, 72.333, 63.5, 75, 63.5);
+      ctx.bezierCurveTo(76.657, 63.5, 78, 64.843, 78, 66.5);
+      ctx.bezierCurveTo(78, 69, 78, 71.5, 78, 74);
+      ctx.bezierCurveTo(73.333, 74, 68.667, 74, 64, 74);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(49, 34.5);
+      ctx.bezierCurveTo(49, 31.739, 51.239, 29.5, 54, 29.5);
+      ctx.bezierCurveTo(56.761, 29.5, 59, 31.739, 59, 34.5);
+      ctx.bezierCurveTo(59, 37.261, 56.761, 39.5, 54, 39.5);
+      ctx.bezierCurveTo(51.239, 39.5, 49, 37.261, 49, 34.5);
+      ctx.closePath();
+      ctx.fill();
+    }
+  </script>
+
+  <script>
+    const canvas = document.getElementById("platz");
+    const ctx = canvas.getContext("2d");
+    const SCALE = canvas.width / 108;
+
+    function pobarvajJS(koda) {
+      return koda
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .split("\n").map(vrstica => {
+          const i = vrstica.indexOf("//");
+          let koda = i >= 0 ? vrstica.slice(0, i) : vrstica;
+          const kom = i >= 0 ? vrstica.slice(i) : "";
+          koda = koda
+            .replace(/("[^"]*")/g, '<span class="str">$1</span>')
+            .replace(/\b(bezierCurveTo|moveTo|beginPath|closePath|fill|fillRect|scale|getContext|getElementById)\b/g, '<span class="fn">$1</span>')
+            .replace(/([(,\s])(\d+\.?\d*)(?=[,)\s])/g, '$1<span class="num">$2</span>');
+          return koda + (kom ? '<span class="com">' + kom + '</span>' : "");
+        }).join("\n");
+    }
+
+    function pobarvajSVG(koda) {
+      return koda
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/(&lt;!--.*?--&gt;)/g, '<span class="com">$1</span>')
+        .replace(/(&lt;\/?)(svg|path|rect|g)\b/g, '$1<span class="tag">$2</span>')
+        .replace(/([\s"])([MCZ])(?=[\d\s"])/g, '$1<span class="fn">$2</span>');
+    }
+
+    const jsKoda = 'const canvas = document.getElementById("platz");\n' +
+      'const ctx = canvas.getContext("2d");\n' +
+      'ctx.scale(3, 3);\n\n' +
+      document.getElementById("bezierScript").textContent.trim() +
+      '\n\nnarisiPlatz(ctx);';
+    document.getElementById("bezierKoda").innerHTML = pobarvajJS(jsKoda);
+
+    const svgEl = document.getElementById("platzSvg");
+    const svgKoda = svgEl.outerHTML
+      .replace(/ id="[^"]*"| class="[^"]*"/g, "")
+      .replace(/\n {10}/g, "\n");
+    document.getElementById("svgKoda").innerHTML = pobarvajSVG(svgKoda);
+
+    function zberiTocke() {
+      const deli = [];
+      let trenutni = null, zadnja = null;
+      const snemalnik = {
+        set fillStyle(v) { },
+        fillRect() { },
+        beginPath() { trenutni = { start: null, segs: [] }; deli.push(trenutni); },
+        moveTo(x, y) { trenutni.start = [x, y]; zadnja = [x, y]; },
+        bezierCurveTo(a, b, c, d, x, y) { trenutni.segs.push({ od: zadnja, cp1: [a, b], cp2: [c, d], do: [x, y] }); zadnja = [x, y]; },
+        closePath() { }, fill() { }
+      };
+      narisiPlatz(snemalnik);
+      return deli;
+    }
+    const deli = zberiTocke();
+
+    let prikaziTocke = false;
+
+    function narisi(stKorakov) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(SCALE, SCALE);
+
+      if (stKorakov === undefined) {
+        narisiPlatz(ctx);
+      } else {
+        ctx.fillStyle = "#0B0B0D";
+        ctx.fillRect(0, 0, 108, 108);
+        ctx.strokeStyle = "#C6FF3D";
+        ctx.lineWidth = 0.8;
+        let n = 0;
+        for (const del of deli) {
+          ctx.beginPath();
+          ctx.moveTo(del.start[0], del.start[1]);
+          for (const s of del.segs) {
+            if (n >= stKorakov) break;
+            n++;
+            ctx.bezierCurveTo(s.cp1[0], s.cp1[1], s.cp2[0], s.cp2[1], s.do[0], s.do[1]);
+          }
+          ctx.stroke();
+        }
+      }
+
+      if (prikaziTocke) narisiTocke(stKorakov);
+    }
+
+    function narisiTocke(stKorakov) {
+      let n = 0;
+      ctx.lineWidth = 0.25;
+      for (const del of deli) {
+        for (const s of del.segs) {
+          if (stKorakov !== undefined && n >= stKorakov) return;
+          n++;
+          ctx.strokeStyle = "#FF4FD8";
+          ctx.beginPath();
+          ctx.moveTo(s.od[0], s.od[1]); ctx.lineTo(s.cp1[0], s.cp1[1]);
+          ctx.moveTo(s.do[0], s.do[1]); ctx.lineTo(s.cp2[0], s.cp2[1]);
+          ctx.stroke();
+          pika(s.cp1, "#FF4FD8", 0.5);
+          pika(s.cp2, "#FF4FD8", 0.5);
+          pika(s.od, "#3DB8FF", 0.7);
+          pika(s.do, "#3DB8FF", 0.7);
+        }
+      }
+    }
+
+    function pika(p, barva, r) {
+      ctx.fillStyle = barva;
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    const btnTocke = document.getElementById("btnTocke");
+    btnTocke.addEventListener("click", () => {
+      prikaziTocke = !prikaziTocke;
+      btnTocke.classList.toggle("on", prikaziTocke);
+      btnTocke.textContent = prikaziTocke ? "Skrij točke" : "Prikaži točke";
+      narisi();
+    });
+
+    let animacija = null;
+    document.getElementById("btnRisi").addEventListener("click", () => {
+      clearInterval(animacija);
+      const vseh = deli.reduce((v, d) => v + d.segs.length, 0);
+      let k = 0;
+      narisi(0);
+      animacija = setInterval(() => {
+        k++;
+        narisi(k);
+        if (k >= vseh) {
+          clearInterval(animacija);
+          setTimeout(() => narisi(), 700);
+        }
+      }, 250);
+    });
+
+    document.getElementById("btnObris").addEventListener("click", () => {
+      const poti = svgEl.querySelectorAll("path");
+      poti.forEach((p, i) => {
+        const dolzina = p.getTotalLength();
+        p.style.transition = "none";
+        p.style.fill = "transparent";
+        p.style.stroke = "#C6FF3D";
+        p.style.strokeWidth = "0.8";
+        p.style.strokeDasharray = dolzina;
+        p.style.strokeDashoffset = dolzina;
+        p.getBoundingClientRect();
+        p.style.transition = `stroke-dashoffset 1.2s ease ${i * 0.4}s, fill .5s ease ${1.2 + i * 0.4}s`;
+        p.style.strokeDashoffset = 0;
+        p.style.fill = "#C6FF3D";
+      });
+    });
+
+    narisi();
+    const mini = document.getElementById("miniCanvas").getContext("2d");
+    mini.scale(300 / 108, 300 / 108);
+    narisiPlatz(mini);
+  </script>
+</body>
+
+</html>
